@@ -410,6 +410,22 @@ This fork extends [Semantic Versioning](http://semver.org/) with an additional s
 
 For example, `1.3.3-s2-1` is a fork release based on upstream `1.3.3`.
 
+## Release process
+
+To release a new version, push a version tag with a `v` prefix matching `<upstream-version>-s2-<fork-patch>` (for example, `v1.3.3-s2-2`):
+
+```shell
+git tag v1.3.3-s2-2
+git push origin v1.3.3-s2-2
+```
+
+The package version is derived from the tag (the leading `v` is stripped) and validated against the upstream base version in `pom.xml`. Pushing the tag triggers the CI workflow, which:
+
+- Runs unit tests and formatting checks
+- Sets the release version in `pom.xml` and builds the connector JAR
+- Signs the JAR with Azure Trusted Signing and verifies the signature
+- Creates a GitHub Release with auto-generated release notes, the signed JAR (`pubsub-group-kafka-connector-<version>.jar`), and `dependency-reduced-pom.xml`
+
 ## Contributing
 
 Contributions to this library are always welcome and highly encouraged.
