@@ -45,7 +45,12 @@ public class CloudPubSubRoundRobinSubscriber implements CloudPubSubSubscriber {
     for (int i = 0; i < subscriberCount; ++i) {
       subscribers.add(
           new CloudPubSubGRPCSubscriber(
-              gcpCredentialsProvider, endpoint, subscriptionName, cpsMaxBatchSize, cpsPollTimeoutMs, useEmulator));
+              gcpCredentialsProvider,
+              endpoint,
+              subscriptionName,
+              cpsMaxBatchSize,
+              cpsPollTimeoutMs,
+              useEmulator));
     }
   }
 

@@ -75,22 +75,23 @@ public class CloudPubSubGRPCSubscriber implements CloudPubSubSubscriber {
     if (System.currentTimeMillis() > nextSubscriberResetTime) {
       makeSubscriber();
     }
-    ApiFuture<List<ReceivedMessage>> pullFuture = ApiFutures.transform(
-        subscriber
-            .pullCallable()
-            .futureCall(
-                PullRequest.newBuilder()
-                    .setSubscription(subscriptionName.toString())
-                    .setMaxMessages(cpsMaxBatchSize)
-                    .build()),
-        PullResponse::getReceivedMessagesList,
-        MoreExecutors.directExecutor());
+    ApiFuture<List<ReceivedMessage>> pullFuture =
+        ApiFutures.transform(
+            subscriber
+                .pullCallable()
+                .futureCall(
+                    PullRequest.newBuilder()
+                        .setSubscription(subscriptionName.toString())
+                        .setMaxMessages(cpsMaxBatchSize)
+                        .build()),
+            PullResponse::getReceivedMessagesList,
+            MoreExecutors.directExecutor());
 
     return ApiFutures.catching(
-            pullFuture,
-            DeadlineExceededException.class,
-            exception -> java.util.Collections.emptyList(),
-            MoreExecutors.directExecutor());
+        pullFuture,
+        DeadlineExceededException.class,
+        exception -> java.util.Collections.emptyList(),
+        MoreExecutors.directExecutor());
   }
 
   @Override
@@ -124,11 +125,11 @@ public class CloudPubSubGRPCSubscriber implements CloudPubSubSubscriber {
       if (cpsPollTimeoutMs > 0) {
         org.threeten.bp.Duration shortTimeout = org.threeten.bp.Duration.ofMillis(cpsPollTimeoutMs);
         com.google.api.gax.retrying.RetrySettings pullRetrySettings =
-                builder.pullSettings().getRetrySettings().toBuilder()
-                        .setInitialRpcTimeout(shortTimeout)
-                        .setMaxRpcTimeout(shortTimeout)
-                        .setTotalTimeout(shortTimeout)
-                        .build();
+            builder.pullSettings().getRetrySettings().toBuilder()
+                .setInitialRpcTimeout(shortTimeout)
+                .setMaxRpcTimeout(shortTimeout)
+                .setTotalTimeout(shortTimeout)
+                .build();
         builder.pullSettings().setRetrySettings(pullRetrySettings);
       }
 
@@ -136,7 +137,8 @@ public class CloudPubSubGRPCSubscriber implements CloudPubSubSubscriber {
       // production
       SubscriberStubSettings subscriberStubSettings;
       if (useEmulator) {
-        subscriberStubSettings = builder
+        subscriberStubSettings =
+            builder
                 .setCredentialsProvider(NoCredentialsProvider.create())
                 .setTransportChannelProvider(
                     InstantiatingGrpcChannelProvider.newBuilder()
@@ -146,7 +148,8 @@ public class CloudPubSubGRPCSubscriber implements CloudPubSubSubscriber {
                         .build())
                 .build();
       } else {
-        subscriberStubSettings = builder
+        subscriberStubSettings =
+            builder
                 .setTransportChannelProvider(
                     SubscriberStubSettings.defaultGrpcTransportProviderBuilder()
                         .setMaxInboundMessageSize(20 << 20) // 20MB

@@ -106,7 +106,7 @@ public class CloudPubSubSourceTask extends SourceTask {
     int cpsMaxBatchSize =
         (Integer) validatedProps.get(CloudPubSubSourceConnector.CPS_MAX_BATCH_SIZE_CONFIG);
     long cpsPollTimeoutMs =
-            (Long) validatedProps.get(CloudPubSubSourceConnector.CPS_POLL_TIMEOUT_MS);
+        (Long) validatedProps.get(CloudPubSubSourceConnector.CPS_POLL_TIMEOUT_MS);
     kafkaPartitions =
         (Integer) validatedProps.get(CloudPubSubSourceConnector.KAFKA_PARTITIONS_CONFIG);
     kafkaMessageKeyAttribute =
